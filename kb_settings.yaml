@@ -41,3 +41,7 @@ ui:
   keep_alive: 30m
 git:
   auto_commit: true
+  auto_push: true
+  push_interval_seconds: 3600
+  remote: origin
+  branch: main
