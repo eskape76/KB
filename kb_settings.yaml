@@ -1,0 +1,41 @@
+# Настройки локальной базы знаний (источник истины; синхронизируется в таблицу kb_settings)
+kb_root: /Users/eskape/Documents/KB
+database:
+  host: 127.0.0.1
+  port: 5432
+  dbname: kb
+  user: eskape
+mcp:
+  host: 127.0.0.1
+  port: 38475
+logs:
+  retention_days: 10
+  rotation_interval_hours: 6
+indexer:
+  extensions:
+  - .md
+  ignore_dirs:
+  - .git
+  - _archive
+  - node_modules
+  - __pycache__
+  max_chunk_chars: 2800
+  min_chunk_chars: 120
+  debounce_seconds: 1.5
+ollama:
+  enabled: true
+  base_url: http://127.0.0.1:11434
+  embedding_model: bge-m3
+  vector_dim: 1024
+  index_timeout_seconds: 30.0
+  query_timeout_seconds: 15.0
+  embed_query_on_search: true
+  worker_poll_seconds: 3
+  worker_batch_size: 16
+ui:
+  typewriter_streaming: true
+  default_model: qwen3:32b
+  default_top_k: 5
+  default_think: true
+  num_ctx: 8192
+  keep_alive: 30m
