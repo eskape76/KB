@@ -96,8 +96,8 @@ visibility: private
 
 1. **`kb_search(query, project?, scope="auto", tags?, limit=5)`** — гибридный поиск смысловых чанков (`auto` = `global` + `project`).
 2. **`kb_read(doc_id?, rel_path?, section?, chunk_id?, neighbors=1)`** — чтение раздела документа или соседних чанков вокруг найденного.
-3. **`kb_save(scope, slug, title, content, project?, subdir?, tags?, mode, visibility, confirmed)`** — атомарная запись `.md` с блокировкой по пути и мгновенной FTS-индексацией; для `scope="global"` при `confirmed=false` возвращает превью и требует подтверждения.
-4. **`kb_delete(doc_id?, rel_path?, confirmed)`** — мягкое удаление с переносом файла в `_archive/<timestamp>/...` (никогда не стирает файлы безвозвратно).
+3. **`kb_save(...)`** — создание, дополнение и точечное редактирование статей (`create`, `update`, `append_section`, `replace_section`, `replace_block`) по `rel_path` или `scope + slug`. Работает через единый `asyncio.Lock` (сериализация записи и Git без `.git/index.lock`), при `confirmed=false` для `global` возвращает `unified diff`, при сохранении делает страховочный снимок (если файл правили руками) + коммит правки в локальный Git и мгновенную FTS-индексацию.
+4. **`kb_delete(doc_id?, rel_path?, confirmed)`** — мягкое удаление со страховочным коммитом, переносом в `_archive/<timestamp>/...` и коммитом архивации.
 5. **`kb_status(action="stats"|"recent_logs"|"reindex"|"rotate_logs")`** — статистика, последние логи, переиндексация, принудительная ротация.
 
 ## Веб-интерфейс и локальные модели (Apple M5 Max, 64 ГБ)
