@@ -39,3 +39,5 @@ ui:
   default_think: true
   num_ctx: 8192
   keep_alive: 30m
+git:
+  auto_commit: true
