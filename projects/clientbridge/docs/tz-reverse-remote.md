@@ -213,7 +213,7 @@ CB(база)  → /reverseRemote.result {commandId, result}    → команд�
 }
 ```
 
-`ttlMinutes` необязателен, по умолчанию 10. DevOps находит участника группы `ClientBridge.Bases` с `baseId`, создаёт пакет `ClientBridge.reverseCommand` с этим участником в качестве приёмника, `expiresAt = сейчас + ttlMinutes`.
+`ttlMinutes` необязателен, по умолчанию 10. DevOps проверяет, что в группе `ClientBridge.Bases` есть участник с таким `baseId`, и создаёт пакет `ClientBridge.reverseCommand` (отправитель `ClientBridge.Operator`, приёмник «Эта база») с параметрами `baseId`, `expiresAt = сейчас + ttlMinutes`, `ttlMinutes`, `title`.
 
 Ответ: `{"commandId": "...", "expiresAt": "..."}`. Участник не найден — код 404 и `reason`.
 
