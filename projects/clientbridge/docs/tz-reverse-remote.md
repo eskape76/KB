@@ -334,8 +334,8 @@ CB(база)  → /reverseRemote.result {commandId, result}    → команд�
 
 ## 9. Проверить в коде Коннектора до реализации
 
-1. Как API-сессия определяет приёмника, если приёмник правила — группа. Для `/reverseRemote.send` нужен явный приёмник по `baseId` (скорее всего `executeCode`, который ставит участника в сессию перед `putPackage`).
-2. «Найти пакеты»: отбор по приёмнику = текущему участнику (семантика `SenderReceiver`), отбор по `expiresAt` (вероятно, постфильтр в `executeCode`), поиск по ИД пакета.
+1. «Найти пакеты» с `SenderReceiver=""` и отбором `parametersJSON` по `baseId` находит пакеты независимо от отправителя (команды создаёт `ClientBridge.Operator`, читает участник базы).
+2. «Найти пакеты»: отбор по `expiresAt` (вероятно, постфильтр в `executeCode`), поиск по ИД пакета.
 3. `confirmPackages` по явному списку ИД (для `/reverseRemote.confirmResults` и подтверждения команды в `/reverseRemote.result`).
 4. Формат ответа `connectorapi` (обёртка `response` / `meta`) — подогнать примеры раздела 5.
 5. Наличие `ООП.ФоновоеЗадание` и `Коннектор.pauseAsBackgroundJob` в версии Коннектора DevOps.
