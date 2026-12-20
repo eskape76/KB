@@ -69,6 +69,8 @@ visibility: private
 | `ClientBridge.reverseCommand` | инициатор → база | JSON `{"command": [...]}` | `baseId`, `expiresAt` (UTC ISO 8601), `ttlMinutes`, `title` |
 | `ClientBridge.reverseResult` | база → инициатор | JSON результата client bridge (`Успех`, `Шаги`, `ДлительностьМс`, `ИдЗадачи`) | `commandId`, `baseId`, `instanceId`, `success`, `durationMs` |
 
+Отправитель и приёмник пакета берутся из правила: команда — `ClientBridge.Operator` → «Эта база», ответ — участник базы → «Эта база». Адресат команды определяется параметром пакета `baseId`, связь ответа с командой — параметром `commandId`. База находит свои команды отбором «Найти пакеты» по `parametersJSON` (`baseId = &baseId` из параметров участника), как в цепочке обновлений отбор по `programName`.
+
 Параметры правил для подстановок: `typeCommand = ClientBridge.reverseCommand`, `typeResult = ClientBridge.reverseResult`.
 
 Шаблоны имён файлов: `&typeCommand_&baseId_&session.sessionId`, `&typeResult_&baseId_&session.sessionId`.
