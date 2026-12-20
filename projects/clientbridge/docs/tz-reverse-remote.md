@@ -79,7 +79,7 @@ visibility: private
 
 Все правила: транспорт `api -> WS_REST`, метод POST, формат JSON, токен в `?token=`.
 
-Правила базы — источник `ClientBridge.Bases`, приёмник `ClientBridge.Operator`:
+Правила базы — источник `ClientBridge.Bases`, приёмник «Эта база»:
 
 | Правило | RelativeURL | Назначение |
 |---------|-------------|------------|
