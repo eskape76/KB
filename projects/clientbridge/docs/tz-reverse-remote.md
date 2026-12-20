@@ -327,7 +327,7 @@ CB(база)  → /reverseRemote.result {commandId, result}    → команд�
 1. Типы пакетов `ClientBridge.reverseCommand`, `ClientBridge.reverseResult`.
 2. Группа участников `ClientBridge.Bases`.
 3. Участник `ClientBridge.Operator` с собственным токеном.
-4. Семь правил из раздела 3.3.
+4. Семь правил из раздела 3.3, приёмник у всех — «Эта база».
 5. Для каждой новой базы: оператор присылает айди из формы → участник `ClientBridge.<ИмяБазы>`, токен = айди, параметры `baseId`, `baseTitle`, включить в группу `ClientBridge.Bases`.
 
 ---
