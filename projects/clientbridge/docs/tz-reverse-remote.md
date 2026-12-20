@@ -147,7 +147,7 @@ CB(база)  → /reverseRemote.result {commandId, result}    → команд�
 Обработка в DevOps:
 
 1. Обновить аэростат (раздел 6).
-2. Посчитать пакеты `ClientBridge.reverseCommand`: приёмник — участник этой базы, не подтверждён, `expiresAt` больше текущего момента.
+2. Посчитать пакеты `ClientBridge.reverseCommand`: параметр `baseId` равен айди этой базы (`&baseId` участника), не подтверждён, `expiresAt` больше текущего момента.
 
 Ответ:
 
