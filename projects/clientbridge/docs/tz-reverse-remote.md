@@ -87,7 +87,7 @@ visibility: private
 | `ClientBridge api /reverseRemote.command` | `/reverseRemote.command` | Выдать один ждущий пакет-команду |
 | `ClientBridge api /reverseRemote.result` | `/reverseRemote.result` | Принять ответ: подтвердить команду, создать пакет-ответ |
 
-Правила инициатора — источник `ClientBridge.Operator`, приёмник `ClientBridge.Bases`:
+Правила инициатора — источник `ClientBridge.Operator`, приёмник «Эта база»:
 
 | Правило | RelativeURL | Назначение |
 |---------|-------------|------------|
