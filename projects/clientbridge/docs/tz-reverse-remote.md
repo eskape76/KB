@@ -193,7 +193,7 @@ CB(база)  → /reverseRemote.result {commandId, result}    → команд�
 Обработка в DevOps:
 
 1. Найти пакет-команду по `commandId`.
-2. Создать пакет `ClientBridge.reverseResult`: отправитель — участник базы, приёмник — отправитель команды; файл — `result`; параметры — `commandId`, `baseId`, `instanceId`, `success`, `durationMs`.
+2. Создать пакет `ClientBridge.reverseResult`: отправитель — участник базы, приёмник — «Эта база»; файл — `result`; параметры — `commandId`, `baseId`, `instanceId`, `success`, `durationMs`.
 3. Подтвердить пакет-команду.
 
 Ответ принимается и после истечения `expiresAt` (срок проверяется только при выдаче). Повторный ответ на ту же команду (второй экземпляр) сохраняется отдельным пакетом-ответом.
