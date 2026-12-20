@@ -5,4 +5,4 @@ visibility: private
 
 # KB watcher test
 
-v1
+v2
