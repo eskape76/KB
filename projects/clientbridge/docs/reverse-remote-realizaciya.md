@@ -1,5 +1,12 @@
 ---
-title: 'Client Bridge — Reverse Remote: как реализовано (v1, декабрь 2026)'
+title: 'Client Bridge — Reverse Remote: как реализовано (v0.5, декабрь 2026)'
+tags:
+- clientbridge
+- connector
+- devops
+- reverse-remote
+- runbook
+- docs
 visibility: private
 ---
 
