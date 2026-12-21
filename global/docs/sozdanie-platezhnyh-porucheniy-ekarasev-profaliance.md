@@ -280,7 +280,7 @@ python3 scripts/connectorapi_1c.py --profile profaliance code-file scripts/code/
 | ИКА ТЕЛЕКОМ | `00БП-000185` | `Договор услуг связи 032009-02…` | `create_cvp_pp_ika_aug2026.*` | абонплата |
 | ИП Аксенов | `00БП-000183` | `Договор 202307-26…` | `create_cvp_pp_aksenov_aug2026.*` | |
 | ИП Анцифоров | `00БП-000151` / актуальная | `Договор П-01/15…` | см. [cvp-pp-antsiforov.md](./buhgalteriya/cvp-pp-antsiforov.md) | |
-| ИП Карасев Е.С. (код `БП-000234`, ИНН `614702999288`) | `00БП-000300` | `Договор 202611-03 от 11.11.2026` | `create_cvp_pp_karasev_es_connector_prepay.bsl`, `run_create_cvp_pp_karasev_es_connector_prepay.py`, `directbank_send_cvp_pp_karasev_es_305_307.bsl` | **00БП-000305…307** от 12.11.2026 — предоплата «Коннектор 2.0» на три р/с Е.С. (ВТБ / Точка / Альфа) |
+| ИП Карасев Е.С. (код `БП-000234`, ИНН `614702999288`) | `00БП-000305` / `306` / `307` — прошлая ПП Е.С. на тот же банк (ВТБ / Точка / Альфа); скрипт проверяет, что контрагент шаблона = Е.С. | `Договор 202611-03 от 11.11.2026` | предоплата: `create_cvp_pp_karasev_es_connector_prepay.bsl`, `run_create_cvp_pp_karasev_es_connector_prepay.py`, `directbank_send_cvp_pp_karasev_es_305_307.bsl`; окончательная оплата: `create_cvp_pp_karasev_es_connector_final.bsl`, `run_create_cvp_pp_karasev_es_connector_final.py`, `directbank_send_cvp_pp_karasev_es_327_329.bsl` | **00БП-000305…307** от 12.11.2026 — предоплата «Коннектор 2.0» на три р/с Е.С. (ВТБ / Точка / Альфа); **00БП-000327…329** от 22.12.2026 — окончательная оплата по счетам `ЕКЦБ-000013…015` от 21.12.2026, 3 × 138 000 ₽, назначение 184 симв., PDF счёта во вложении, отправлены в DirectBank Модуля |
 
 ### Назначение платежа: РСИЦ / nic.ru
 
