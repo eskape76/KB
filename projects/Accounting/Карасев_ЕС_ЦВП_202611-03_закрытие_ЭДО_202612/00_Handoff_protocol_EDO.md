@@ -55,9 +55,11 @@ visibility: private
 ## Шаг 2 — после подписи шага 1
 
 1. `get_karasev_es_cvp_202611-03_edo_rezultat_signed.bsl` → записать `akty_podpisanie.json` в папку договора (`{"202611-03/Э1-1": "dd.MM.yyyy HH:mm:ss", …}`).
-2. `/tmp/tzpdf/venv/bin/python render_akty_docx.py` (в папке договора) → `04_Akt_priema_peredachi_Rezultata_Etap{1,2,3}.docx`.
-3. `create_karasev_es_cvp_202611-03_edo_close_20261221.bsl` через json с `A1`…`A3` (Base64 актов) → 3 пакета.
+2. В папке договора: `/tmp/tzpdf/venv/bin/python render_akty_docx.py` (пишет MD), затем `/tmp/tzpdf/venv/bin/python render_akty_pdf.py` → `04_Akt_priema_peredachi_Rezultata_Etap{1,2,3}.pdf` (рендер как у договора, через `render_pdfs.py`, Chrome headless; venv требует `pypdf reportlab pypandoc python-docx pypdfium2`).
+3. `create_karasev_es_cvp_202611-03_edo_close_20261221.bsl` через json с `A1`…`A3` (Base64 **PDF** актов) → 3 пакета.
 4. Подпись/отправка — владелец.
+
+Решение владельца 21.12.2026: акты ПП — в **PDF** (Результат по-прежнему DOCX).
 
 ## Риски
 
