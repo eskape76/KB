@@ -208,7 +208,7 @@ Result ищется по префиксу сообщения `ClientBridge:RESUL
 - команды и ответы живут **в памяти DevOps** — в фоновых заданиях `ООП.ФоновоеЗадание`, полезная нагрузка в сообщении задания (код — `devops_extension/ReverseRemote/CommonModules/ReverseRemote`, области «Держатель» и «ФоновыеЗадания»); пакеты не создаются; перезапуск DevOps теряет ждущие команды и незабранные ответы (принято);
 - сессии правил **не сохраняются** — последний шаг каждого правила `InterruptSession`, ошибки модуля тоже без сохранения (сценарий — `devops_setup/setup_entities.bsl`, грабли — `projects/clientbridge/docs/reverse-remote-realizaciya.md` §6);
 - срок жизни: команда `commandTtlMinutes` = 10 (или `ttlMinutes` из `/send`), ответ `resultTtlMinutes` = 10, аэростат `aerostatTtlSec` = 180 (+ `expectedMinutes` долгой команды);
-- очередь базы — параметр группы `ClientBridge.Bases` → `maxPendingCommands` (нет параметра — **5**). Переполнение: `/send` → `code = 500`, «Command queue is full …»; инициатор повторяет через 60 с, не более 10 раз (сниппет `global/snippets/python/konnektor-api-vyzov-token-povtor.md`). Ответы не ограничены;
+- очередь базы — параметр группы `ClientBridge.Bases` → `maxPendingCommands` (нет параметра — **5**). Переполнение: `/send` → `code = 500`, «Command queue is full …»; инициатор повторяет через 60 с, не более 10 раз (`send()` в `devops_setup/rr_call.py`; заголовок `token` регистрозависим — нужен `http.client`, не `urllib`). Ответы не ограничены;
 - порядок выдачи — по дате запуска задания; команда выполняется ровно один раз; цикл send → result ≈ 1 с при активной обработке.
 
 ---
