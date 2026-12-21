@@ -1,29 +1,82 @@
+---
+title: Client Bridge — исходники внешней обработки
+tags:
+- clientbridge
+- коннектор
+- devops
+- connectorapi
+- 1с
+visibility: private
+---
+
 # Client Bridge — исходники внешней обработки
 
-Мост **connectorapi → клиент 1С** для Cursor. Работает **только в базах с расширением Коннектор**.
+Мост для Cursor: выполнить код 1С **на сервере и клиенте** открытой обработки ClientBridge — с формами, UI и в контексте рабочего места пользователя.
 
-Фоновые задания стартуют через **`ООП.ФоновоеЗадание(Объект)`** — код модулей передаётся в JSON, без общих модулей в конфигурации базы.
+Два режима:
+
+| Режим | Кто инициирует | Что нужно в базе | Транспорт |
+|-------|----------------|------------------|-----------|
+| **Локальный** (connectorapi) | Cursor → POST `/execquery` в саму базу | расширение Коннектор (модуль `ООП`) | фоновые задания базы, `СообщениеПользователю` |
+| **Reverse remote** (через DevOps) | обработка сама ходит на DevOps (исходящий HTTP с клиента) | ничего, только открытая обработка | Коннектор DevOps + расширение `ReverseRemote`, команды и ответы в памяти DevOps |
+
+Локальный режим включается, только если в базе есть модуль `ООП`. Reverse remote работает в любой базе, где обработку открыли в тонком или толстом клиенте; веб-клиент не поддерживается: в нём нет клиентского `HTTPСоединение`.
 
 ## Версии
 
-Маска: `1.0.<N>.<YYMMDD>` — см. `VERSION`, `CHANGELOG.md`.
+Маска: `1.<линейка>.<N>.<YYMMDD>` — см. `VERSION`, `CHANGELOG.md`. Текущая обработка — **1.1.2.261221**, расширение DevOps `ReverseRemote` — **1.1.2.261221**.
 
-В заголовке формы и в строке статуса отображается текущая версия (константа в `Форма/Module.bsl`, область `Версия`).
+Версия обработки — функция `ВерсияОбработки()` в `ClientBridge/Forms/Форма/Ext/Form/Module.bsl`, выводится в заголовке формы и уходит в пинге (`version`).
+
+Журнал формы хранит не более 10 000 строк: новые строки добавляются снизу, лишние срезаются сверху (`МаксимумСтрокЖурнала()`).
 
 ## Структура
 
 ```
 clientbridge/
-  ClientBridge/                 — EPF (форма + журнал)
+  ClientBridge/                 — EPF (форма, журнал, reverse remote)
+  ClientBridge.xml              — корень выгрузки EPF
+  ClientBridge.epf              — собранная обработка
+  build_epf.sh                  — сборка EPF на Ubuntu VM
   oop_modules/
-    ClientBridge.bsl            — код модуля ожидания (в JSON → БиблиотекаКлассов.Модули.ClientBridge)
-    ClientBridgeResult.bsl      — код модуля результата
-  build_epf.sh
+    ClientBridge.bsl            — локальный режим: модуль ожидания
+    ClientBridgeResult.bsl      — локальный режим: модуль результата
+    ClientBridgePing.bsl        — DevOps: аэростат экземпляра (эталон текста из ReverseRemote)
+    ClientBridgeHolder.bsl      — DevOps: держатель команды/ответа в памяти (эталон текста из ReverseRemote)
+  devops_extension/
+    ReverseRemote/              — расширение DevOps: HTTP-сервис reverseremote → правила Коннектора, общий модуль ReverseRemote, роль
+    ReverseRemote.cfe
+    build_cfe.sh                — сборка CFE на Ubuntu VM
+  devops_setup/
+    install_extension.bsl       — установка/обновление расширения через connectorapi DevOps
+    setup_entities.bsl          — участники, группа ClientBridge.Bases, 7 правил ClientBridge api /…
+    cleanup_v1_packages_sessions.bsl — очистка пакетов и сессий v1 (выполнена 2026-12-21)
+    rr_call.py                  — инициатор: online | send <baseId> <code.bsl> …
+    rr_test_first10.py          — пример команды «первые 10 физлиц»
 ```
 
-Скрипты Cursor: `v8_SelfStorage_Acc/scripts/code/clientbridge/`.
+Скрипты Cursor для локального режима: `v8_SelfStorage_Acc/scripts/code/clientbridge/`.
 
-## ООП.ФоновоеЗадание — структура Объект
+## Reverse remote
+
+Обработка пингует `http://office.profaliance.ru/devops/hs/reverseremote/ping` раз в 60 с (5 с в течение 10 минут после команды), при `pending > 0` забирает команды `/command`, выполняет `command[]` и возвращает ответ `/result`. Инициатор (Cursor, участник `ClientBridge.Operator`) ставит команды `/send`, забирает ответы `/results` и гасит их `/confirmResults`, список живых экземпляров — `/online`.
+
+На DevOps команды и ответы живут **в памяти**, в фоновых заданиях `ООП.ФоновоеЗадание`; пакеты не создаются, сессии правил не сохраняются (последний шаг каждого правила — `InterruptSession`). Очередь базы ограничена параметром группы `ClientBridge.Bases` → `maxPendingCommands` (нет параметра — 5); при заполненной очереди `/send` отвечает `code = 500`, «Command queue is full …», инициатор повторяет через 60 с, не более 10 раз.
+
+```bash
+cd ~/Documents/Cursor/clientbridge/devops_setup
+python3 rr_call.py online
+python3 rr_call.py send <baseId> /tmp/code.bsl Сервер 300 "заголовок"
+```
+
+Токен оператора — `~/.config/clientbridge/operator_token` (права 600), в репозиторий не класть.
+
+Документация в БЗ (проект `clientbridge`):
+
+- `projects/clientbridge/docs/tz-reverse-remote.md` — ТЗ (v0.3, разделы 12–13 — v0.5);
+- `projects/clientbridge/docs/reverse-remote-realizaciya.md` — как реализовано, сущности DevOps, грабли, чек-лист.
+
+## Локальный режим: ООП.ФоновоеЗадание — структура Объект
 
 Стартер (`conf_connector/CommonModules/ООП`):
 
@@ -45,12 +98,12 @@ clientbridge/
 ФоновыеЗадания.Выполнить("ООП.ФоновоеЗадание", Параметры, ИдЗадачи, "ClientBridge");
 ```
 
-## JSON запроса
+## Локальный режим: JSON запроса
 
 ```json
 {
   "executeCode": "... connector_dispatch.bsl ...",
-  "command": [ { "Контекст": "Сервер", "Код": "..." } ],
+  "command": [ { "Класс": "Пинг", "Контекст": "Сервер", "Код": "..." } ],
   "clientBridge": {
     "modules": {
       "ClientBridge": "... oop_module_wait ...",
@@ -67,27 +120,23 @@ python3 scripts/prepare_clientbridge_json.py team/projects/client-bridge/example
   | python3 scripts/connectorapi_1c.py --profile selfstorage_vm json /dev/stdin
 ```
 
-## EPF
-
-1. Собрать `ClientBridge.epf` (`build_epf.sh` на Ubuntu с DISPLAY/xvfb).
-2. Открыть вручную в базе с Коннектором.
-
 EPF для result-ФЗ использует тот же код, что `oop_modules/ClientBridgeResult.bsl` (функция `КодМодуляРезультатаООП` в форме).
 
-## Сборка EPF
+## Сборка
 
 ```bash
 ssh ubuntu 'bash /media/psf/Home/Documents/cursor/clientbridge/build_epf.sh'
+ssh ubuntu 'bash /media/psf/Home/Documents/cursor/clientbridge/devops_extension/build_cfe.sh'
 ```
 
 На VM нужен `DISPLAY=:0` (скрипт выставляет сам). ClassId в `ClientBridge.xml`: `c3831ec8-d8d5-4f93-8a22-f9bfae07327f`.
 
-## E2E без GUI
+Расширение на DevOps ставится скриптом `devops_setup/install_extension.bsl` (подставить `%CFE_BASE64%`) через `connectorapi_1c.py --profile devops code-file`, затем `setup_entities.bsl` (подставить `%OPERATOR_TOKEN%`; без `%BASE_*%` участник базы не трогается).
+
+## E2E без GUI (локальный режим)
 
 ```bash
 bash scripts/run_clientbridge_e2e.sh
 ```
 
-С реальной EPF — открыть `ClientBridge.epf` вручную в базе с Коннектором.
-
-Документация: [knowledgebase/docs/connectorapi/client-bridge.md](../../knowledgebase/docs/connectorapi/client-bridge.md).
+Документация моста: `global/docs/connectorapi/client-bridge.md` (БЗ).
