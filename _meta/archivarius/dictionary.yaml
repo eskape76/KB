@@ -1,0 +1,168 @@
+# Справочник архивариуса: типы статей и теги.
+# Консервативный: модель выбирает только из этих кодов, новые теги лишь предлагает (kb_document_attrs.suggested_tags).
+# implies — теги, которые добавляются автоматически вместе с этим.
+# synonyms — точные совпадения с тегами из frontmatter и именами папок (детерминированное присвоение без модели).
+
+types:
+  - code: runbook
+    title: Инструкция
+    description: Пошаговый порядок действий, команды, чеклист, регламент эксплуатации
+  - code: reference
+    title: Справка
+    description: Справочные сведения, описание API, эндпоинтов, настроек, структур данных, реквизитов
+  - code: snippet
+    title: Сниппет
+    description: Переиспользуемый фрагмент кода или шаблон, который копируют и адаптируют
+  - code: tz
+    title: ТЗ и архитектура
+    description: Техническое задание, постановка, архитектура решения, протокол приёмки, план доработки
+  - code: decision
+    title: Решение
+    description: ADR, решение владельца, зафиксированное отклонение или договорённость
+  - code: correspondence
+    title: Переписка и документы
+    description: Письма, претензии, ответы на требования, договоры, юридические и деловые документы
+  - code: note
+    title: Заметка
+    description: Разбор, анализ, наблюдения, отчёт о проделанной работе — когда не подходит ничего другое
+
+tags:
+  - group: "1С: платформа и инфраструктура"
+    items:
+      - code: 1с
+        description: Любая статья про платформу 1С, её код или конфигурации
+        synonyms: [1c, bsl, v8]
+      - code: конфигуратор-cli
+        description: DESIGNER, ibcmd, выгрузка и загрузка конфигурации, хранилище, проверка синтаксиса из командной строки
+        synonyms: [designer, ibcmd, syntax-helper]
+        implies: [1с]
+      - code: кластер-1с
+        description: rac/ras, сеансы, информационные базы в кластере, восстановление паролей пользователей ИБ
+        synonyms: [rac]
+        implies: [1с]
+      - code: публикация-1с
+        description: Публикация баз 1С на веб-сервере — Apache, default.vrd, HTTP- и веб-сервисы 1С (не про API других систем)
+        synonyms: [web-releases]
+        implies: [1с]
+      - code: обновления-1с
+        description: Релизы типовых конфигураций, ИТС, автообновление, update-api
+        synonyms: [avtoobnovlenie, итс skills]
+        implies: [1с]
+      - code: ubuntu-vm
+        description: Виртуальная машина Parallels на Ubuntu, SSH, тонкий клиент, окружение
+        synonyms: []
+      - code: запросы-1с
+        description: Язык запросов 1С, СКД, паттерны выборок
+        synonyms: []
+        implies: [1с]
+
+  - group: "Наши продукты и интеграции"
+    items:
+      - code: коннектор
+        description: Расширение «Коннектор» как продукт — ТЗ, версии, разработка, транспорт
+        synonyms: [connector, connector_extension, tz-connector-2.0, тз_коннектор_2.0, connector-minage]
+        implies: [1с]
+      - code: connectorapi
+        description: Использование API коннектора агентом — executeCode, execQuery, эндпоинты
+        synonyms: []
+        implies: [1с]
+      - code: clientbridge
+        description: Client Bridge, Reverse Remote, «аэростат»
+        synonyms: [client-bridge, reverse-remote]
+        implies: [1с]
+      - code: edp
+        description: Интеграция ЗУП с EDP, выгрузки и сверки EDP
+        synonyms: [сверка edp 1c]
+      - code: edi
+        description: Электронный обмен с торговыми сетями — DESADV, Optitrade, заказы и поставки
+        synonyms: []
+      - code: devops
+        description: Сервис DevOps — правила, участники, дополнительные релизы
+        synonyms: [devops-additional-release]
+      - code: pipeline
+        description: Конвейер агентов — роли (аналитик, архитектор, разработчик, QA, ревью), гейты, протоколы приёмки
+        synonyms: [codereview]
+
+  - group: "Учётные системы и конфигурации"
+    items:
+      - code: зуп
+        description: ЗУП, в том числе ЗУП ХХ — начисления, кадры, локализации
+        synonyms: [zup]
+        implies: [1с]
+      - code: бп
+        description: Бухгалтерия предприятия и БП КОРП как конфигурация
+        synonyms: []
+        implies: [1с]
+      - code: control-center
+        description: ControlCenter и ControlCenter Debet51 — биллинг, проекты, история версий
+        synonyms: [v8_controlcenter]
+        implies: [1с]
+      - code: odoo
+        description: Odoo — модули, API, конфигурация, payroll
+        synonyms: [juntoya-odoo, juntonia-odoo-addons, juntonia-odoo-config]
+
+  - group: "Предметные области"
+    items:
+      - code: бухгалтерия
+        description: Учёт, проводки, закрытие периода, первичка
+        synonyms: [buhgalteriya]
+      - code: банк
+        description: Выписки, DirectBank, платёжки, остатки по счетам
+        synonyms: []
+      - code: авансовые-отчёты
+        description: Авансовые отчёты, кассовые чеки, карточный модуль
+        synonyms: []
+      - code: налоги
+        description: ИФНС, требования, налоговые расчёты, TSS и DGII в Доминикане
+        synonyms: []
+      - code: биллинг
+        description: Счета клиентам, тарифы, ПВС, расчёт стоимости услуг
+        synonyms: []
+      - code: зарплата
+        description: Расчёт зарплаты, payroll, удержания (вне конкретики ЗУП)
+        synonyms: [payroll, l10n_do_hr_payroll]
+      - code: юридическое
+        description: Претензии, суды, споры, ответы на требования, тезисы для юриста
+        synonyms: [pretensii, тезисы_для_юриста]
+      - code: договоры
+        description: Договоры, допсоглашения, акты, фирменный бланк
+        synonyms: [contracts]
+      - code: миграция
+        description: ВНЖ, DGM Migración, седула, документы на пребывание
+        synonyms: []
+
+  - group: "Внешние сервисы"
+    items:
+      - code: jira
+        description: Jira HH и Profaliance — заявки, worklog, публикации
+        synonyms: []
+      - code: helpdesk
+        description: Хелпдеск Debet51, PIR TaskManager, обработка заявок
+        synonyms: [pir-taskmanager, 07_хелпдеск_дебет51]
+      - code: git
+        description: GitHub, репозитории, синхронизация
+        synonyms: [github]
+      - code: почта
+        description: Mail.app, Exchange, разбор писем и вложений
+        synonyms: [letters]
+      - code: telegram
+        description: Боты и уведомления в Telegram
+        synonyms: []
+      - code: home-assistant
+        description: Home Assistant, автоматизации, датчики
+        synonyms: [ha]
+
+  - group: "Система и инструменты"
+    items:
+      - code: система
+        description: Администрирование macOS и Linux, launchd, сети, VPN, доступы
+        synonyms: [admin]
+      - code: postgresql
+        description: PostgreSQL как СУБД — и для 1С, и для базы знаний
+        synonyms: [postgres]
+      - code: база-знаний
+        description: Только про саму систему базы знаний kb-mcp — индексатор, поиск, архивариус, Ollama; не ставить статьям, которые по своей теме называются «база знаний» или «knowledge base»
+        synonyms: [ollama]
+      - code: cursor-агенты
+        description: Правила, навыки, MCP и приёмы работы агентов в Cursor
+        synonyms: [cursor, mcp]
