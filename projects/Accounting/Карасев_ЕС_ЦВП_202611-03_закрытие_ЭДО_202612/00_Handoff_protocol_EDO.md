@@ -52,14 +52,16 @@ visibility: private
 Пакеты: этап 1 `1b34e2f0-…`, этап 3 `b275936c-…`; этап 2 — один ЭД. Копии файлов — `Сдача_результата/Этап_N/` в папке договора.
 Скрипт: `create_karasev_es_cvp_202611-03_edo_rezultat_20261221.bsl`.
 
-## Шаг 2 — после подписи шага 1
+## Шаг 2 — после подписи шага 1 (сделано 21.12.2026)
 
-1. `get_karasev_es_cvp_202611-03_edo_rezultat_signed.bsl` → записать `akty_podpisanie.json` в папку договора (`{"202611-03/Э1-1": "dd.MM.yyyy HH:mm:ss", …}`).
-2. В папке договора: `/tmp/tzpdf/venv/bin/python render_akty_docx.py` (пишет MD), затем `/tmp/tzpdf/venv/bin/python render_akty_pdf.py` → `04_Akt_priema_peredachi_Rezultata_Etap{1,2,3}.pdf` (рендер как у договора, через `render_pdfs.py`, Chrome headless; venv требует `pypdf reportlab pypandoc python-docx pypdfium2`).
-3. `create_karasev_es_cvp_202611-03_edo_close_20261221.bsl` через json с `A1`…`A3` (Base64 **PDF** актов) → 3 пакета.
-4. Подпись/отправка — владелец.
+Владелец сам отправил УПД (акт) № 5/6/7 отдельно (22:29–22:32 МСК). Поэтому пакеты шага 2 = **акт приёма-передачи (PDF) + счёт на доплату**, без УПД.
 
-Решение владельца 21.12.2026: акты ПП — в **PDF** (Результат по-прежнему DOCX).
+1. Подписи файлов Результата — из `РегистрСведений.ЭлектронныеПодписи` (ПодписанныйОбъект = присоединённый файл ЭД), CAdES-T; разбор asn1crypto (signingTime, сертификат по sid, TSP), ГОСТ-хэш сверен gostcrypto streebog256 — совпал. `.sig` → `Сдача_результата/Этап_N/*.Karasev.sig`; данные — `akty_dannye_edo.json`.
+2. MD актов: `render_akty_md.py` (стиль акта Дебета, полная таблица реквизитов на каждую подпись); PDF: `render_akty_pdf.py` (через `render_pdfs.py`). venv `/tmp/tzpdf/venv` + `pypdf reportlab asn1crypto gostcrypto pypdfium2`.
+3. PDF счетов 13–15: `export_karasev_es_cvp_202611-03_scheta_doplata_pdf.bsl` («Обработка.ПечатьСчетаНаОплату», «СчетЗаказ») → `05_Schet_na_oplatu_1N_ot_21.12.2026_EtapN.pdf`.
+4. Пакеты: `create_karasev_es_cvp_202611-03_edo_close_20261221.bsl` (json A1–A3 акты, B1–B3 счета-запасной). Акт = вид «Приложение к акту» № `202611-03/АПП-N`, объект учёта = договор; счёт = формализованный CML_2_08. Пакеты: этап 1 `87ed52df-…`, этап 2 `ddab18df-…`, этап 3 `09fa889d-…`. Открыты через Client Bridge.
+5. Подпись/отправка — владелец.
+6. Затем ПП в базе Профальянс (Модульбанк 40702810770010387389 → счета как у ПП 305/306/307), назначение «Окончательная оплата 50% по счету № 1N от 21.12.2026 …» — создавать только после согласования таблицы.
 
 ## Риски
 
