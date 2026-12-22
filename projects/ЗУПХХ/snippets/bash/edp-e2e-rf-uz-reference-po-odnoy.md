@@ -85,3 +85,18 @@ OWNER="Роль Позиции (Штатное расписание)" bash e2e_o
 ```
 
 Produce в РФ по конкретному пакету — `КоннекторCore.Initiative` с ключом правила Produce, `МассивИсточников` = «Эта база (настройки Kafka REST Proxy)», `МассивПриемников` = участник `edp_incoming_reference` (см. `rf_produce.bsl`); Consume/ProcessPackages в УЗ — Initiative по ключам правил УЗ (`uz_consume.bsl`, `uz_process.bsl`).
+
+## Варианты использования
+
+### 22.12.2026 — OCS-17217: структура (`PKGTYPE=edp_incoming_structure`) и разрыв source_offset_1c
+
+Тип пакета триггера и Produce задаётся `PKGTYPE` (по умолчанию `edp_incoming_reference`). Для structure ProcessPackages проверяет непрерывность `source_offset_1c` (у reference `processOrder=event_timestamp` — проверки нет): ожидается max(source_offset_1c подтверждённых пакетов типа) + 1, иначе пакет остаётся неподтверждённым (`Incorrect offset ... expecting`, в reason Initiative перетирается последней сессией). Позиция Consume УЗ = max(OFFSET пакетов типа) + 1: после пересоздания топика на VM Kafka старые пакеты дают позицию больше конца топика — Consume молча ничего не читает. Решение владельца: догнать топик холостым Produce из РФ, пакет с разрывом пометить подтверждённым (`uz_skip_packages.bsl`) и выпустить новый. Конец топика — Kafka REST `GET /topics/<topic>/partitions/0/offsets` (Basic, учётка из `infra/kafka-vm/fix-rest-auth.sh`).
+
+```bash
+PKGTYPE=edp_incoming_structure bash e2e_one.sh Справочник.СтруктураПредприятия 8b85d68c-7f24-11ee-92d8-0050569ba819
+PKGTYPE=edp_incoming_structure bash e2e_one.sh Справочник.ПодразделенияОрганизаций
+python3 run_step.py hhrm_uz_vm uz_probe_type_offsets.bsl TYPE=edp_outgoing_structure
+python3 run_step.py hhrm_uz_vm uz_skip_packages.bsl TYPE=edp_outgoing_structure FROMCODE=<код> SOURCE=hhhrm_31_karasev "NOTE=offset gap"
+```
+
+Результат на стенде: СтруктураПредприятия глобальна (создаётся со связью edp_id, иерархия по родителю из РФ, повтор идемпотентен; сопоставления по имени нет), Организации / ПодразделенияОрганизаций / ШтатноеРасписание локальны (пакет подтверждён, ничего не создано).
