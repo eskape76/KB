@@ -27,7 +27,10 @@ Payroll DR, DGII/e-CF, portal/API, jornaleros, CRM stage restriction, Softhealer
 
 ## Deploy after `git pull`
 
-Restart Odoo, then `-u` changed modules against the production database. Pulling files does not upgrade the registry.
+This repository is a snapshot store, not a deploy source.
+Do not `git pull` it onto TEST or PROD and do not restart Odoo from this tree.
+Our own modules deploy from `eskape76/juntonia-odoo-addons` by [`projects/JuntoYa/reglament-razrabotki-odoo-mac.md`](../reglament-razrabotki-odoo-mac.md).
+Codeando deploys their own files onto TEST.
 
 ## Snapshot canon
 
