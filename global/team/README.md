@@ -47,6 +47,8 @@ team/
 | Разработчик | [crew/developer/ROLE.md](./crew/developer/ROLE.md) | [PROMPT.md](./crew/developer/PROMPT.md) |
 | Code Review | [crew/codereview/ROLE.md](./crew/codereview/ROLE.md) | [PROMPT.md](./crew/codereview/PROMPT.md) |
 | QA | [crew/qa/ROLE.md](./crew/qa/ROLE.md) | [PROMPT.md](./crew/qa/PROMPT.md) |
+| Admin | [crew/admin/ROLE.md](./crew/admin/ROLE.md) | [PROMPT.md](./crew/admin/PROMPT.md) |
+| Аудитор | [crew/auditor/ROLE.md](./crew/auditor/ROLE.md) | [PROMPT.md](./crew/auditor/PROMPT.md) |
 
 Процесс взаимодействия: [crew/PLAYBOOK.md](./crew/PLAYBOOK.md).
 
