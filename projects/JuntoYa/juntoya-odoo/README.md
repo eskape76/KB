@@ -28,3 +28,9 @@ Payroll DR, DGII/e-CF, portal/API, jornaleros, CRM stage restriction, Softhealer
 ## Deploy after `git pull`
 
 Restart Odoo, then `-u` changed modules against the production database. Pulling files does not upgrade the registry.
+
+## Snapshot canon
+
+This repo is our private backup of Codeando files from TEST, not a development tree.
+When Codeando changes TEST, snapshot the live files into this repo. Do not edit the mirror and do not deploy a stale Mac copy back to TEST.
+Canon: [`projects/JuntoYa/reglament-razrabotki-odoo-mac.md`](../reglament-razrabotki-odoo-mac.md).
