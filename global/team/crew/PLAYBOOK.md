@@ -137,7 +137,7 @@ Runbook'и: `knowledgebase/docs/lokalnaya-virtualka.md`, `vosstanovlenie-ib-iz-d
 ```
 
 - **НомерЗаявки** — ключ задачи в трекере (например `OCS-16279`).
-- **роль** — латиницей, строчными, как в папке `team/crew/`: `teamlead`, `analyst`, `architect`, `developer`, `codereview`, `qa`, `admin`.
+- **роль** — латиницей, строчными, как в папке `team/crew/`: `teamlead`, `analyst`, `architect`, `developer`, `codereview`, `qa`, `admin`, `auditor`.
 
 Примеры: `OCS-16279 teamlead`, `OCS-16279 developer`, `OCS-16279 qa`.
 
