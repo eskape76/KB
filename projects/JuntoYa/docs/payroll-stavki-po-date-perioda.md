@@ -66,5 +66,5 @@ visibility: private
 ## Связанное
 
 - Постановка в задаче: `JY-PAY-300/20261224_160124_JY-PAY-300_TZ-payroll-rates-by-period-date.md`
-- Ставка SRL по компании: `JY-PAY-300/20261224_155313_JY-PAY-300_TZ-srl-rate-per-company.md`
+- Ставка SRL общая и по компании: [DEV-38](https://drfintech.atlassian.net/browse/DEV-38), `projects/JuntoYa/docs/payroll-srl-stavka-po-kompanii.md`
 - Реестр закона: `projects/JuntoYa/auditor/reestr-zakonodatelstva-do.md`
