@@ -42,3 +42,22 @@ result = engine(frame)
 texts  = list(result.txts or [])
 boxes  = result.boxes
 ```
+
+## Варианты использования
+
+### 24.12.2026 — ShowRPA MVP: прогрев полного кадра и склейка строк
+
+Для живого осмотра экрана движок нужно прогреть кадром того же размера: пустой маленький кадр не загружает recognition. Для рабочего стола выключен классификатор угла, `max_side_len=1600`. Кадр на диск не пишется. Соседние слова одной строки склеиваются в фразу. Процесс DPI-aware, координаты в физических пикселях кадра 3840×2352.
+
+```python
+from showrpa.dpi import enable_dpi_awareness
+from showrpa.capture import grab_screen
+from showrpa.ocr import OcrEngine
+from showrpa.phrases import merge_line_phrases
+
+enable_dpi_awareness()
+engine = OcrEngine()
+engine.warmup(grab_screen())
+frame   = grab_screen()
+phrases = merge_line_phrases(engine.recognize(frame))
+```
