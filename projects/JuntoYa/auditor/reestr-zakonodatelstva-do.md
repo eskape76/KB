@@ -72,23 +72,35 @@ visibility: private
 
 Основные источники:
 
-- [DGII CA687](https://ayuda.dgii.gov.do/conversations/impuesto-sobre-la-renta-isr/ca687-cul-es-la-escala-salarial-correspondiente-al-ao-2026-del-impuesto-sobre-la-renta-isr/696a664277932619036537b8), solución oficial, база: Ley 11-92 art. 296, Resolución DDG-AR1-2026-00001
+- [Resolución DDG-AR1-2026-00001 PDF](https://dgii.gov.do/legislacion/resoluciones/Documents/DDG-%20AR1-2026-00001.pdf), ordinal QUINTO, прочитан 2026-12-24
+- [DGII CA687](https://ayuda.dgii.gov.do/conversations/impuesto-sobre-la-renta-isr/ca687-cul-es-la-escala-salarial-correspondiente-al-ao-2026-del-impuesto-sobre-la-renta-isr/696a664277932619036537b8), solución oficial, база: Ley 11-92 art. 296
 - [DGII, Impuesto sobre la Renta](https://dgii.gov.do/cicloContribuyente/obligacionesTributarias/principalesImpuestos/Paginas/impuestoSobreRenta.aspx)
 
-По CA687:
+По PDF резолюции и CA687 суммы шкалы 2026:
 
 | Годовая рента | Налог |
 |---------------|-------|
 | до RD$416,220.00 | 0 |
-| RD$416,220.01 – RD$624,329.00 | 15% сверх 416,220.01 |
-| RD$624,329.01 – RD$867,123.00 | RD$31,216.00 + 20% сверх 624,329.01 |
+| 15% сверх 416,220.01 до 624,329.00 | по CA687: с 416,220.01 |
+| RD$31,216.00 + 20% сверх 624,329.01 до 867,123.00 | |
 | от RD$867,123.01 | RD$79,776.00 + 25% сверх 867,123.01 |
 
-Расхождение источников, не закрывать догадкой: страница DGII «Impuesto sobre la Renta» пишет границы `hasta 416,220.01`, `hasta 624,329.01` и `desde 416,220.01` / `desde 624,329.01`. CA687 и формулировка CA687 для 15% «excedente de RD$416,220.01» расходятся с этой страницей на 0.01. Для аудита брать шкалу CA687 и отдельно отмечать расхождение страницы DGII, пока PDF Resolución DDG-AR1-2026-00001 не сверен.
+Расхождение границ 0.01 не закрыто. PDF резолюции пишет первый трамок «hasta RD$416,220.00», второй «Rentas hasta RD$416,220.01 hasta RD$624,329.00» и «15% del excedente de RD$416,220.01». CA687 пишет «desde RD$416,220.01». Страница DGII «Impuesto sobre la Renta» пишет «hasta 416,220.01» для освобождения. Для аудита брать суммы PDF/CA687 и отдельно отмечать расхождение формулировок.
+
+Резолюция датирована «catorce (15) días del mes de enero» 2026; шкала по тексту действует с 1 января по 31 декабря 2026.
+
+Подтверждённые куски удержания, без закрытия полного метода:
+
+- Ley 11-92 art. 307: удерживать по выплатам каждого месяца, по ставке art. 296, в форме регламента.
+- Reglamento 139-98 art. 65: удерживать ежемесячно в пропорции к шкале art. 296, с учётом месячной доли годовой exención; иные выплаты того же агента входят в базу.
+- Reglamento 139-98 art. 67: удержание по art. 307 применяется к месячному излишку над двенадцатой частью годовой exención.
+- Instructivo IR-3 DGII: перед расчётом исключить взносы TSS AFP+SFS; декларация ежемесячно до 10-го числа следующего месяца.
+
+Точная формула «месячная база × 12 → шкала → / 12» в этих текстах прямо не записана. Статус полного метода: `норма не подтверждена`.
+
+Метод удержания ISR за quincena / неделю в этом срезе не подтверждён. Статус: `норма не подтверждена`.
 
 CA687: изменения шкалы по Ley 30-26 art. 10 применяются с налогового года 2027.
-
-Метод месячного удержания ISR (проекция месяц × 12, YTD или иной) в этом срезе **не подтверждён** официальным источником. Статус: `норма не подтверждена`.
 
 ## INFOTEP
 
