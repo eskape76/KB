@@ -45,3 +45,23 @@ git:
   push_interval_seconds: 3600
   remote: origin
   branch: main
+search:
+  honest_retrieval: true
+  deliver_section: true
+  min_semantic_cosine: 0.5
+  min_trgm_score: 0.35
+  max_section_tokens: 2400
+archivarius:
+  enabled: true
+  model: qwen3:32b
+  wait_for_vectors: true
+  poll_seconds: 10
+  timeout_seconds: 240
+  max_input_chars: 3000
+  num_predict: 320
+  num_ctx: 8192
+  temperature: 0.2
+  keep_alive: 10m
+  retry_error_minutes: 60
+  max_attempts: 3
+  min_relevance: 2
