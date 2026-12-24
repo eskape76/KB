@@ -20,8 +20,8 @@ yyyyMMdd_HHmmss_<ключ Jira>_<ОТ_РОЛИ>-FORWARD-<КОМУ>-<кратка
 |-------|----------|---------|
 | `yyyyMMdd_HHmmss_` | таймштамп (часовой пояс **Europe/Moscow**, момент создания файла) | `20260625_201749_` |
 | `<ключ Jira>_` | номер заявки сразу после таймштампа | `OCS-16463_` |
-| ОТ_РОЛИ | кто передаёт | `QA`, `TEAMLEAD`, `ARCHITECT`, `DEVELOPER`, `CODEREVIEW`, `ADMIN` |
-| КОМУ | получатель (роль или `OWNER`) | `TEAMLEAD`, `DEVELOPER`, `ARCHITECT`, `QA`, `CODEREVIEW`, `ADMIN` |
+| ОТ_РОЛИ | кто передаёт | `QA`, `TEAMLEAD`, `ARCHITECT`, `DEVELOPER`, `CODEREVIEW`, `ADMIN`, `AUDITOR` |
+| КОМУ | получатель (роль или `OWNER`) | `TEAMLEAD`, `DEVELOPER`, `ARCHITECT`, `QA`, `CODEREVIEW`, `ADMIN`, `AUDITOR` |
 | тема | kebab-case, суть | `serialize-test-vm`, `fix-report-serialize-script` |
 
 Префикс `таймштамп_номерзаявки_` нужен, чтобы форварды в папке задачи и при выгрузке в общий каталог **сортировались по имени в хронологии** и были однозначно привязаны к заявке.
