@@ -27,6 +27,8 @@ team/
     developer/ ROLE.md  PROMPT.md  CHECKLIST.md
     codereview/ ROLE.md  PROMPT.md  CHECKLIST.md
     qa/        ROLE.md  PROMPT.md  CHECKLIST.md
+    admin/     ROLE.md  PROMPT.md  CHECKLIST.md
+    auditor/   ROLE.md  PROMPT.md  CHECKLIST.md
   experiences/               — эталоны опыта, паспорта стиля
     README.md
     _template/               — шаблон нового эталона
