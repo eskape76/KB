@@ -27,10 +27,11 @@ Templates and checklists for Juntonia Odoo TEST (`erp.juntoya.com`) and future P
 
 ## juntonia-odoo-addons git (TEST)
 
-- Working copy: `/opt/odoo/custom-addons/juntonia-odoo-addons`
+- Working copy on TEST: `/opt/odoo/custom-addons/juntonia-odoo-addons`
 - Remote host alias: `github.com-juntonia-addons` → key `~/.ssh/id_ed25519_github_juntonia_addons`
-- Develop + `git push` **from TEST**, not from a laptop
-- Branches: `main` (TEST), `prod` (PROD pull)
+- Develop on Mac, `git push` to `eskape76/juntonia-odoo-addons`, then `git pull --ff-only` on TEST
+- Branches: `main` (TEST), `prod` (PROD pull, owner command only)
+- Canon: [`projects/JuntoYa/reglament-razrabotki-odoo-mac.md`](../reglament-razrabotki-odoo-mac.md)
 
 ## After git pull on a server
 
