@@ -9,7 +9,7 @@ Templates and checklists for Juntonia Odoo TEST (`erp.juntoya.com`) and future P
 | Repo | Server path |
 |------|-------------|
 | [juntoya-odoo](https://github.com/eskape76/juntoya-odoo) | `/opt/odoo/custom-addons/juntoya-odoo` |
-| [juntonia-odoo-addons](https://github.com/eskape76/juntonia-odoo-addons) | `/opt/odoo/custom-addons/juntonia-odoo-addons` (git on TEST; push from TEST) |
+| [juntonia-odoo-addons](https://github.com/eskape76/juntonia-odoo-addons) | `/opt/odoo/custom-addons/juntonia-odoo-addons` (TEST pulls `main`; develop on Mac) |
 | [profalianza-odoo](https://github.com/eskape76/profalianza-odoo) | `/opt/odoo/custom-addons/profalianza` |
 | [juntonia-odoo-studio](https://github.com/eskape76/juntonia-odoo-studio) | export only, not on `addons_path` |
 
