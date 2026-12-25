@@ -224,7 +224,8 @@ ping 172.20.6.1
 
 2026-11-30 — endpoint **`37.228.88.232`**; LAN↔LAN ок; добавлен этап Telegram egress для HA.  
 2026-11-30 — раздел D: vpn2 → Доминикана (policy + NAT + Keenetic route).  
-2026-12-01 — ссылка на runbook egress HA / залипший IPsec.
+2026-12-01 — ссылка на runbook egress HA / залипший IPsec.  
+2026-12-24 — раздел E: ссылка на Mac full inet через офис.
 
 ## E. Mac full inet из Доминиканы через офис
 
