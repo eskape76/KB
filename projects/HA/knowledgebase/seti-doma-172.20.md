@@ -22,6 +22,7 @@
 - Интернет: Starlink → Keenetic Giga (`172.20.6.1`)
 - MikroTik hEX RB750Gr3 **`do-hex01`** — `172.20.6.50/24` на ether1, GW `172.20.6.1` (не замена Keenetic)
 - IPsec LAN↔LAN с офисом: см. `ipsec-office-dominicana.md`
+- Интернет Mac через офис: `runbook-mac-inet-via-office.md`
 - Авария egress HA / туннель: `runbook-ipsec-ha-egress-dominicana.md`
 - Планы: Terminal Server в Доминикане
 - Telegram: egress HA через Доминикану + бот — см. `telegram-eskapetownhouse-bot.md` (готово 2026-11-30)
