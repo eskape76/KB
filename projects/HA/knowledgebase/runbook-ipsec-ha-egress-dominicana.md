@@ -238,4 +238,5 @@ vpn2→Dominicana (`172.20.1.0/24`) может быть **`X` disabled** — к 
 ## Обновлено
 
 2026-12-03 — watchdog `ipsec-watchdog` на do-hex01 (scheduler 2m, bounce peer office).  
-2026-12-01 — runbook по инциденту: IKE/PH2 залип (`message-1-sent` / policy `I`), bounce peer восстановил HA egress и LAN↔LAN.
+2026-12-01 — runbook по инциденту: IKE/PH2 залип (`message-1-sent` / policy `I`), bounce peer восстановил HA egress и LAN↔LAN.  
+2026-12-24 — обратный сценарий Mac → интернет через офис: `runbook-mac-inet-via-office.md`.
