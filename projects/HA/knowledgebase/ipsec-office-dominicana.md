@@ -220,13 +220,6 @@ ping 172.20.6.1
 Если HA: массовый `unavailable` Aqara + Telegram timeout, а с Mac в Dominicana облака OK —  
 **`runbook-ipsec-ha-egress-dominicana.md`** (диагностика PH1/PH2, bounce peer, чеклист).
 
-## Обновлено
-
-2026-11-30 — endpoint **`37.228.88.232`**; LAN↔LAN ок; добавлен этап Telegram egress для HA.  
-2026-11-30 — раздел D: vpn2 → Доминикана (policy + NAT + Keenetic route).  
-2026-12-01 — ссылка на runbook egress HA / залипший IPsec.  
-2026-12-24 — раздел E: ссылка на Mac full inet через офис.
-
 ## E. Mac full inet из Доминиканы через офис
 
 Обратное направление к egress HA: Mac `172.20.6.200` → интернет через офисный WAN.
@@ -234,3 +227,12 @@ ping 172.20.6.1
 Policy/NAT/forward, TCP/IP Mac, проверка и откат: `runbook-mac-inet-via-office.md`.
 
 На Mac нельзя ставить шлюз `172.20.0.1`. Для офисного выхода — маршрутизатор `172.20.6.50` **после** policy на RB2011 и do-hex01.
+
+---
+
+## Обновлено
+
+2026-11-30 — endpoint **`37.228.88.232`**; LAN↔LAN ок; добавлен этап Telegram egress для HA.  
+2026-11-30 — раздел D: vpn2 → Доминикана (policy + NAT + Keenetic route).  
+2026-12-01 — ссылка на runbook egress HA / залипший IPsec.  
+2026-12-24 — раздел E: ссылка на Mac full inet через офис.
