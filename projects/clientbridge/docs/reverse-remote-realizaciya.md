@@ -153,3 +153,9 @@ visibility: private
 3. Через ≤ 60 с статус `Connected`, база видна в `/online`.
 
 Обновить расширение: правка XML → `ssh ubuntu 'bash …/devops_extension/build_cfe.sh'` → проверка `1cv8 DESIGNER /F /tmp/rr_build_ib /CheckModules -Server -ThinClient -Extension ReverseRemote` → подставить base64 в `install_extension.bsl` → `connectorapi_1c.py --profile devops code-file` → `check_extension.bsl`. Если менялись имена процедур — сразу `setup_entities.bsl` (между установкой и правилами старые правила ссылаются на несуществующие процедуры). Без Basic-авторизации: `env -u OFFICE_EKARASEV_PASSWORD -u CONNECTOR_HTTP_PASSWORD -u CONNECTOR_HTTP_USER`.
+
+## Версия 1.1.3.261228
+
+- Все серверные методы формы ClientBridge используют `&НаСервереБезКонтекста`.
+- На DevOps пинги сохраняются в стандартном хранилище общих настроек: объект `ClientBridgePing`, ключ `БазаId:ИнстансId`, пользователь `ClientBridge`. Для пингов фоновые задания больше не создаются; старые задания `ClientBridgePing` отменяются при миграции. Просроченные записи удаляются при `/online`. Команды и ответы по-прежнему передаются через фоновые задания.
+- Копия выпуска: Яндекс Диск, `Загрузки/ClientBridge_1.1.3.261228.epf`.
