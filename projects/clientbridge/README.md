@@ -1,30 +1,24 @@
 ---
 title: Client Bridge — исходники внешней обработки
-tags:
-- clientbridge
-- коннектор
-- devops
-- connectorapi
-- 1с
 visibility: private
 ---
 
 # Client Bridge — исходники внешней обработки
 
-Мост для Cursor: выполнить код 1С **на сервере и клиенте** открытой обработки ClientBridge — с формами, UI и в контексте рабочего места пользователя.
+Мост для DevOps: выполнить код 1С **на сервере и клиенте** открытой обработки ClientBridge — с формами, UI и в контексте рабочего места пользователя.
 
 Два режима:
 
 | Режим | Кто инициирует | Что нужно в базе | Транспорт |
 |-------|----------------|------------------|-----------|
-| **Локальный** (connectorapi) | Cursor → POST `/execquery` в саму базу | расширение Коннектор (модуль `ООП`) | фоновые задания базы, `СообщениеПользователю` |
+| **Локальный** (connectorapi) | DevOps → POST `/execquery` в саму базу | расширение Коннектор (модуль `ООП`) | фоновые задания базы, `СообщениеПользователю` |
 | **Reverse remote** (через DevOps) | обработка сама ходит на DevOps (исходящий HTTP с клиента) | ничего, только открытая обработка | Коннектор DevOps + расширение `ReverseRemote`, команды и ответы в памяти DevOps |
 
 Локальный режим включается, только если в базе есть модуль `ООП`. Reverse remote работает в любой базе, где обработку открыли в тонком или толстом клиенте; веб-клиент не поддерживается: в нём нет клиентского `HTTPСоединение`.
 
 ## Версии
 
-Маска: `1.<линейка>.<N>.<YYMMDD>` — см. `VERSION`, `CHANGELOG.md`. Текущая обработка — **1.1.2.261221**, расширение DevOps `ReverseRemote` — **1.1.2.261221**.
+Маска: `1.<линейка>.<N>.<YYMMDD>` — см. `VERSION`, `CHANGELOG.md`. Текущая обработка — **1.1.4.261228**, расширение DevOps `ReverseRemote` — **1.1.4.261228**.
 
 Версия обработки — функция `ВерсияОбработки()` в `ClientBridge/Forms/Форма/Ext/Form/Module.bsl`, выводится в заголовке формы и уходит в пинге (`version`).
 
@@ -41,7 +35,7 @@ clientbridge/
   oop_modules/
     ClientBridge.bsl            — локальный режим: модуль ожидания
     ClientBridgeResult.bsl      — локальный режим: модуль результата
-    ClientBridgePing.bsl        — DevOps: аэростат экземпляра (эталон текста из ReverseRemote)
+    ClientBridgePing.bsl        — DevOps: аэростат экземпляра (устаревший, до версии 1.1.3)
     ClientBridgeHolder.bsl      — DevOps: держатель команды/ответа в памяти (эталон текста из ReverseRemote)
   devops_extension/
     ReverseRemote/              — расширение DevOps: HTTP-сервис reverseremote → правила Коннектора, общий модуль ReverseRemote, роль
@@ -55,25 +49,27 @@ clientbridge/
     rr_test_first10.py          — пример команды «первые 10 физлиц»
 ```
 
-Скрипты Cursor для локального режима: `v8_SelfStorage_Acc/scripts/code/clientbridge/`.
+Скрипты DevOps для локального режима: `v8_SelfStorage_Acc/scripts/code/clientbridge/`.
 
 ## Reverse remote
 
-Обработка пингует `http://office.profaliance.ru/devops/hs/reverseremote/ping` раз в 60 с (5 с в течение 10 минут после команды), при `pending > 0` забирает команды `/command`, выполняет `command[]` и возвращает ответ `/result`. Инициатор (Cursor, участник `ClientBridge.Operator`) ставит команды `/send`, забирает ответы `/results` и гасит их `/confirmResults`, список живых экземпляров — `/online`.
+По умолчанию обработка молчит: автообновление выключено, обмен с DevOps идёт по кнопке **Обновить**. Кнопка сначала шлёт `/ping`, при `pending > 0` забирает команды `/command`, выполняет `command[]` и возвращает ответ `/result`. Если включить автообновление, кнопка недоступна и обработка пингует `http://office.profaliance.ru/devops/hs/reverseremote/ping` раз в 60 с (5 с в течение 10 минут после команды). Инициатор (DevOps, участник `ClientBridge.Operator`) ставит команды `/send`, забирает ответы `/results` и гасит их `/confirmResults`, список живых экземпляров — `/online`.
 
-На DevOps команды и ответы живут **в памяти**, в фоновых заданиях `ООП.ФоновоеЗадание`; пакеты не создаются, сессии правил не сохраняются (последний шаг каждого правила — `InterruptSession`). Очередь базы ограничена параметром группы `ClientBridge.Bases` → `maxPendingCommands` (нет параметра — 5); при заполненной очереди `/send` отвечает `code = 500`, «Command queue is full …», инициатор повторяет через 60 с, не более 10 раз.
+Пинги DevOps сохраняет в стандартном хранилище общих настроек: объект `ClientBridgePing`, ключ `БазаId:ИнстансId`, пользователь `ClientBridge`. Одна запись на экземпляр, срок жизни по умолчанию 180 секунд; просроченные записи удаляются при запросе `/online`. Фоновые задания для пингов не создаются.
+
+На DevOps команды и ответы живут **в памяти**, в фоновых заданиях `ООП.ФоновоеЗадание`, по 60 минут; пакеты не создаются, сессии правил не сохраняются (последний шаг каждого правила — `InterruptSession`). Очередь базы ограничена параметром группы `ClientBridge.Bases` → `maxPendingCommands` (нет параметра — 5); при заполненной очереди `/send` сразу отвечает `code = 500`, «Command queue is full …».
 
 ```bash
 cd ~/Documents/Cursor/clientbridge/devops_setup
 python3 rr_call.py online
-python3 rr_call.py send <baseId> /tmp/code.bsl Сервер 300 "заголовок"
+python3 rr_call.py send <baseId> /tmp/code.bsl Сервер 3600 "заголовок"
 ```
 
 Токен оператора — `~/.config/clientbridge/operator_token` (права 600), в репозиторий не класть.
 
 Документация в БЗ (проект `clientbridge`):
 
-- `projects/clientbridge/docs/tz-reverse-remote.md` — ТЗ (v0.3, разделы 12–13 — v0.5);
+- `projects/clientbridge/docs/tz-reverse-remote.md` — ТЗ (v0.3, разделы 12–13 — v0.5, раздел 14 — ручной режим 2026-12-28);
 - `projects/clientbridge/docs/reverse-remote-realizaciya.md` — как реализовано, сущности DevOps, грабли, чек-лист.
 
 ## Локальный режим: ООП.ФоновоеЗадание — структура Объект
