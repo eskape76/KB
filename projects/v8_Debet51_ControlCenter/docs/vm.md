@@ -90,3 +90,17 @@ ibcmd config export \
 ```
 
 Копирование в проект — через общую папку `/media/psf/Documents/Cursor/v8_Debet51_ControlCenter/conf_main`.
+
+## VPN dt51 из командной строки macOS
+
+Для связи с хранилищем основной конфигурации КЦ Дебет51 нужен системный VPN `dt51` на macOS. Shared secret берётся из переменной окружения `DEBET51_VPN_SECRET` в `~/.zshenv`. Значение секрета в БЗ и в вывод не записывать.
+
+```bash
+scutil --nc start dt51 --secret "$DEBET51_VPN_SECRET"
+scutil --nc status dt51
+ping -c 3 dt51-1c01.dt51.lan
+nc -z -G 5 dt51-1c01.dt51.lan 1543
+scutil --nc stop dt51
+```
+
+Подключение занимает несколько секунд; дождаться статуса `Connected`. Проверено 29.12.2026: ping и TCP 1543 проходят. После работы VPN выключать.
