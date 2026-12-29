@@ -113,3 +113,15 @@ python3 register_one.py Справочник.ШтатноеРасписание 
 ```
 
 Порядок: организация → подразделение организации → управленческие подразделения от корня → должность и управленческая категория → позиция штатного расписания.
+
+### 29.12.2026 — OCS-17217: рассылка справочников грейдов пачками в порядке зависимостей
+
+`broadcast.py` отправляет справочник пачками по 40: `rf_send_batch.bsl` вызывает подписку коннектора в РФ без перезаписи объектов и повторяет Produce (правило берёт по 5 пакетов), затем Consume и ProcessPackages в УЗ. Порядок: направления → группы → уровни → региональные коэффициенты → бэнды → грейды. В УЗ у `EDP.Kafka.ProcessPackages` стоит `encryptionTool="powerShell"`, из-за чего суммы грейдов приходят нулями; на время рассылки грейдов переключается на `noEncryption` через `uz_set_encryption.bsl`.
+
+```bash
+cd ~/Documents/Cursor/ЗУПХХ/OCS-17217/scripts/grades_broadcast
+python3 broadcast.py ххБэнды
+python3 run_step.py hhrm_uz_vm uz_set_encryption.bsl OLD=powerShell NEW=noEncryption
+python3 broadcast.py ххГрейды
+python3 run_step.py hhrm_uz_vm uz_set_encryption.bsl OLD=noEncryption NEW=powerShell
+```
