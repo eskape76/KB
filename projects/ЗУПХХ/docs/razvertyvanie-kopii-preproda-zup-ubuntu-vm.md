@@ -114,11 +114,11 @@ set -euo pipefail
 D=/dev/sdX
 MNT=/var/lib/postgresql/16/<метка>
 lsblk -ndo MODEL $D | grep -q <часть имени образа>
-! lsblk -n $D | grep -q part
+if lsblk -n $D | grep -q part; then echo "на $D уже есть разделы"; exit 2; fi
 parted $D --script mklabel gpt
 parted $D --script mkpart primary ext4 1MiB 100%
 udevadm settle
-mkfs.ext4 -F -L <метка> ${D}1
+mkfs.ext4 -F -L <метка до 16 символов> ${D}1
 UUID=$(blkid -s UUID -o value ${D}1)
 mkdir -p $MNT
 echo "UUID=$UUID $MNT ext4 defaults,nofail 0 2" >> /etc/fstab
